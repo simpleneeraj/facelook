@@ -1,0 +1,762 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sepia: #c8a96e;
+    --sepia-light: #e8d5a3;
+    --sepia-dark: #7a5c2e;
+    --paper: #f4ead0;
+    --paper-dark: #e8d9b0;
+    --ink: #2c1a0e;
+    --ink-light: #5a3d25;
+    --rust: #8b3a1f;
+    --border: #b89a6a;
+    --shadow: rgba(44, 26, 14, 0.18);
+  }
+
+  body { font-family: 'Lora', Georgia, serif; background: #d4b896; }
+
+  .fb-wrap {
+    min-height: 100vh;
+    background: repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(180,140,80,0.07) 28px, rgba(180,140,80,0.07) 29px),
+                repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(180,140,80,0.04) 28px, rgba(180,140,80,0.04) 29px),
+                #d4b896;
+    padding-bottom: 2rem;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background: var(--ink);
+    border-bottom: 3px solid var(--sepia);
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 52px;
+    position: relative;
+  }
+
+  .navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--sepia-light);
+    opacity: 0.4;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--sepia-light);
+    letter-spacing: -1px;
+    text-shadow: 1px 1px 0 rgba(200,169,110,0.3);
+    flex-shrink: 0;
+  }
+
+  .logo span { font-style: italic; color: var(--sepia); }
+
+  .search-bar {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(200,169,110,0.35);
+    border-radius: 2px;
+    padding: 5px 10px;
+    color: var(--paper);
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    width: 160px;
+  }
+
+  .search-bar::placeholder { color: rgba(232,213,163,0.45); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+    align-items: center;
+  }
+
+  .nav-link {
+    color: var(--sepia-light);
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    border-color: var(--sepia);
+    background: rgba(200,169,110,0.12);
+  }
+
+  .nav-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--sepia-dark);
+    border: 2px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--sepia-light);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 920px;
+    margin: 1.5rem auto 0;
+    display: grid;
+    grid-template-columns: 220px 1fr 200px;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  /* PANEL */
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 2px 2px 8px var(--shadow), inset 0 0 0 1px rgba(255,255,255,0.3);
+  }
+
+  .panel-head {
+    background: var(--ink);
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--sepia);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--sepia-light);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* LEFT SIDEBAR */
+  .profile-card {
+    text-align: center;
+    padding: 1.5rem 1rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--paper-dark) 0%, var(--paper) 100%);
+  }
+
+  .avatar-frame {
+    width: 80px; height: 80px;
+    margin: 0 auto 0.75rem;
+    position: relative;
+  }
+
+  .avatar-img {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--sepia-dark);
+    border: 3px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 60%);
+    border-radius: 50%;
+  }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .profile-tagline {
+    font-size: 11px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--rust);
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .left-nav { padding: 0.5rem 0; }
+  .left-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .left-nav-item:hover, .left-nav-item.active {
+    background: var(--paper-dark);
+    border-left-color: var(--rust);
+    color: var(--ink);
+  }
+  .left-nav-item i { font-size: 15px; color: var(--sepia-dark); }
+  .left-nav-item.active i { color: var(--rust); }
+
+  /* FEED */
+  .compose {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 2px 2px 8px var(--shadow);
+    position: relative;
+  }
+
+  .compose::before {
+    content: '✦';
+    position: absolute;
+    top: -8px; left: 50%; transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 4px;
+    color: var(--sepia);
+    font-size: 12px;
+  }
+
+  .compose-row { display: flex; gap: 10px; align-items: flex-start; }
+
+  .compose-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--sepia-dark);
+    border: 2px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--paper);
+    flex-shrink: 0;
+  }
+
+  .compose-input {
+    flex: 1;
+    background: var(--paper-dark);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    padding: 8px 12px;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: var(--ink);
+    resize: none;
+    min-height: 60px;
+  }
+
+  .compose-input::placeholder { color: rgba(90,61,37,0.45); font-style: italic; }
+
+  .compose-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .btn-post {
+    background: var(--rust);
+    color: var(--paper);
+    border: none;
+    padding: 6px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border-radius: 1px;
+    text-transform: uppercase;
+  }
+
+  /* POST CARD */
+  .post {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    box-shadow: 2px 2px 8px var(--shadow);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .post::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sepia-dark), var(--sepia-light), var(--sepia-dark));
+    opacity: 0.4;
+  }
+
+  .post-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px 8px;
+  }
+
+  .post-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--paper);
+    flex-shrink: 0;
+  }
+
+  .post-meta { flex: 1; }
+  .post-author {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1px;
+  }
+  .post-time {
+    font-size: 10px;
+    color: var(--ink-light);
+    font-style: italic;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .post-body {
+    padding: 0 14px 10px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.65;
+    font-family: 'Lora', serif;
+  }
+
+  .post-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--sepia-dark);
+    font-style: italic;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .post-footer {
+    display: flex;
+    border-top: 1px solid var(--border);
+    background: var(--paper-dark);
+  }
+
+  .post-action {
+    flex: 1;
+    padding: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: 'Lora', serif;
+    letter-spacing: 0.2px;
+    transition: background 0.15s;
+    border-right: 1px solid var(--border);
+  }
+
+  .post-action:last-child { border-right: none; }
+  .post-action:hover { background: var(--paper); color: var(--rust); }
+  .post-action i { font-size: 13px; }
+
+  .post-action.liked { color: var(--rust); }
+
+  /* RIGHT SIDEBAR */
+  .sidebar-section { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .sidebar-section:last-child { border-bottom: none; }
+  .sidebar-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0 12px 6px;
+    font-weight: 400;
+  }
+
+  .friend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .friend-item:hover { background: var(--paper-dark); }
+
+  .friend-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--paper);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .online-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #5a8a3e;
+    border: 1.5px solid var(--paper);
+    position: absolute;
+    bottom: -1px; right: -1px;
+  }
+
+  .friend-name {
+    font-size: 12px;
+    color: var(--ink);
+    font-family: 'Lora', serif;
+  }
+
+  .event-item {
+    padding: 6px 12px;
+    border-left: 2px solid var(--sepia);
+    margin: 4px 12px;
+    cursor: pointer;
+  }
+  .event-title {
+    font-size: 12px;
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .event-date {
+    font-size: 10px;
+    color: var(--sepia-dark);
+    font-style: italic;
+  }
+
+  .ornament {
+    text-align: center;
+    color: var(--sepia);
+    font-size: 14px;
+    padding: 6px 0 2px;
+    letter-spacing: 4px;
+  }
+
+  /* Notification badge */
+  .notif-badge {
+    background: var(--rust);
+    color: var(--paper);
+    font-size: 9px;
+    font-family: 'Lora', serif;
+    padding: 1px 5px;
+    border-radius: 20px;
+    margin-left: 4px;
+    font-style: normal;
+  }
+
+  /* Vintage stamp on posts */
+  .stamp {
+    position: absolute;
+    top: 10px; right: 12px;
+    width: 36px; height: 36px;
+    border: 2px solid var(--sepia-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px;
+    color: var(--sepia-dark);
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.1;
+    opacity: 0.35;
+    transform: rotate(5deg);
+    padding: 2px;
+  }
+
+  /* Divider ornament */
+  .divider-orn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0.5rem 14px;
+    color: var(--sepia);
+    font-size: 11px;
+  }
+  .divider-orn::before, .divider-orn::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+
+<div class="fb-wrap">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Vintage Facebook clone interface with feed, profile sidebar, and friends list</h2>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><span>f</span>acebook</div>
+    <input class="search-bar" type="text" placeholder="Search the book…">
+    <div class="nav-links">
+      <span class="nav-link active">Home</span>
+      <span class="nav-link">Profile</span>
+      <span class="nav-link">Notices <span class="notif-badge">3</span></span>
+      <span class="nav-link">Messages <span class="notif-badge">1</span></span>
+      <div class="nav-avatar">A</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- LEFT SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <div class="profile-card">
+          <div class="avatar-frame">
+            <div class="avatar-img">A</div>
+          </div>
+          <div class="profile-name">Adelaide Marsh</div>
+          <div class="profile-tagline">Lover of letters &amp; libraries</div>
+          <div class="profile-stats">
+            <div class="stat"><span class="stat-num">284</span><span class="stat-label">Friends</span></div>
+            <div class="stat"><span class="stat-num">47</span><span class="stat-label">Posts</span></div>
+          </div>
+        </div>
+        <nav class="left-nav">
+          <div class="left-nav-item active"><i class="ti ti-news" aria-hidden="true"></i> News Feed</div>
+          <div class="left-nav-item"><i class="ti ti-user" aria-hidden="true"></i> My Profile</div>
+          <div class="left-nav-item"><i class="ti ti-users" aria-hidden="true"></i> Friends</div>
+          <div class="left-nav-item"><i class="ti ti-photo" aria-hidden="true"></i> Photographs</div>
+          <div class="left-nav-item"><i class="ti ti-calendar" aria-hidden="true"></i> Events</div>
+          <div class="left-nav-item"><i class="ti ti-message" aria-hidden="true"></i> Messages</div>
+          <div class="left-nav-item"><i class="ti ti-settings" aria-hidden="true"></i> Settings</div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- FEED -->
+    <main>
+      <!-- Compose -->
+      <div class="compose">
+        <div class="compose-row">
+          <div class="compose-avatar">A</div>
+          <textarea class="compose-input" placeholder="Share a thought with your companions, Adelaide…"></textarea>
+        </div>
+        <div class="compose-footer">
+          <button class="btn-post">Publish</button>
+        </div>
+      </div>
+
+      <!-- Post 1 -->
+      <article class="post">
+        <div class="stamp">POST<br>✦</div>
+        <div class="post-head">
+          <div class="post-avatar" style="background: #5a3d25;">H</div>
+          <div class="post-meta">
+            <div class="post-author">Horatio Blackwell</div>
+            <div class="post-time"><i class="ti ti-clock" aria-hidden="true" style="font-size:11px"></i> 2 hours hence</div>
+          </div>
+        </div>
+        <div class="post-body">
+          The autumn fair in the village square was simply delightful this year. Mrs. Pemberton's preserved plums won first prize once again — quite extraordinary, if you ask me. One must savour these small pleasures of community life.
+        </div>
+        <div class="divider-orn">✦</div>
+        <div class="post-image" style="background: var(--paper-dark);">
+          <svg width="100%" height="100%" viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" style="opacity:0.5">
+            <defs>
+              <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+            </defs>
+            <rect width="600" height="160" fill="#e8d9b0"/>
+            <circle cx="300" cy="70" r="38" fill="none" stroke="#b89a6a" stroke-width="1.5"/>
+            <text x="300" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#7a5c2e" font-style="italic">~ Autumn Fair, 1924 ~</text>
+            <line x1="100" y1="130" x2="500" y2="130" stroke="#b89a6a" stroke-width="0.5"/>
+            <text x="300" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b89a6a">❧ Village Square ❧</text>
+          </svg>
+        </div>
+        <div class="post-footer">
+          <div class="post-action liked" onclick="this.classList.toggle('liked')"><i class="ti ti-heart" aria-hidden="true"></i> Admire · 24</div>
+          <div class="post-action"><i class="ti ti-message-circle" aria-hidden="true"></i> Remark · 5</div>
+          <div class="post-action"><i class="ti ti-share" aria-hidden="true"></i> Pass Along</div>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="post">
+        <div class="stamp">POST<br>✦</div>
+        <div class="post-head">
+          <div class="post-avatar" style="background: #4a3060;">C</div>
+          <div class="post-meta">
+            <div class="post-author">Constance Fairfax</div>
+            <div class="post-time"><i class="ti ti-clock" aria-hidden="true" style="font-size:11px"></i> Yesterday eve</div>
+          </div>
+        </div>
+        <div class="post-body">
+          Just completed Doyle's "The Lost World" — an absolute page-turner! I found myself quite breathless by chapter seventeen. Shall any of you be joining the reading circle next Thursday? We are to discuss it over Earl Grey and shortbread.
+        </div>
+        <div class="post-footer">
+          <div class="post-action" onclick="this.classList.toggle('liked')"><i class="ti ti-heart" aria-hidden="true"></i> Admire · 41</div>
+          <div class="post-action"><i class="ti ti-message-circle" aria-hidden="true"></i> Remark · 12</div>
+          <div class="post-action"><i class="ti ti-share" aria-hidden="true"></i> Pass Along</div>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="post">
+        <div class="stamp">POST<br>✦</div>
+        <div class="post-head">
+          <div class="post-avatar" style="background: #3a5c2e;">R</div>
+          <div class="post-meta">
+            <div class="post-author">Reginald Holt</div>
+            <div class="post-time"><i class="ti ti-clock" aria-hidden="true" style="font-size:11px"></i> 3 days prior</div>
+          </div>
+        </div>
+        <div class="post-body">
+          My motor car broke down on the Cheltenham road, and a most kind farmer offered to stable my vehicle in his barn overnight. The generosity of strangers never ceases to warm one's heart. I have since had the carburetor seen to — all in good order now.
+        </div>
+        <div class="post-footer">
+          <div class="post-action" onclick="this.classList.toggle('liked')"><i class="ti ti-heart" aria-hidden="true"></i> Admire · 8</div>
+          <div class="post-action"><i class="ti ti-message-circle" aria-hidden="true"></i> Remark · 3</div>
+          <div class="post-action"><i class="ti ti-share" aria-hidden="true"></i> Pass Along</div>
+        </div>
+      </article>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <div class="panel-head"><h3>Companions</h3></div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Online Now</div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#5a3d25;">H<div class="online-dot"></div></div>
+            <span class="friend-name">Horatio B.</span>
+          </div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#4a3060;">C<div class="online-dot"></div></div>
+            <span class="friend-name">Constance F.</span>
+          </div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#2e4a5c;">M<div class="online-dot"></div></div>
+            <span class="friend-name">Millicent K.</span>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">All Friends</div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#3a5c2e;">R</div>
+            <span class="friend-name">Reginald H.</span>
+          </div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#5c3a2e;">B</div>
+            <span class="friend-name">Beatrice A.</span>
+          </div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#3c3c60;">P</div>
+            <span class="friend-name">Percival D.</span>
+          </div>
+          <div class="friend-item">
+            <div class="friend-avatar" style="background:#5c4a2e;">E</div>
+            <span class="friend-name">Evangeline T.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 1rem;">
+        <div class="panel-head"><h3>Forthcoming Events</h3></div>
+        <div class="sidebar-section">
+          <div class="event-item">
+            <div class="event-title">Reading Circle</div>
+            <div class="event-date">Thursday, 15th</div>
+          </div>
+          <div class="event-item">
+            <div class="event-title">Garden Party</div>
+            <div class="event-date">Saturday, 17th</div>
+          </div>
+          <div class="event-item">
+            <div class="event-title">Harvest Supper</div>
+            <div class="event-date">Friday, 23rd</div>
+          </div>
+        </div>
+        <div class="ornament">— ✦ —</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.post-action').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (this.textContent.includes('Admire')) {
+      this.classList.toggle('liked');
+    }
+  });
+});
+
+document.querySelectorAll('.left-nav-item').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.left-nav-item').forEach(i => i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function() {
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
